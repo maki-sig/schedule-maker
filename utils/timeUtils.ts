@@ -192,8 +192,10 @@ export function findConflictingScheduleIds(schedules: ScheduleItem[]): Set<strin
       const itemA = schedules[i];
       const itemB = schedules[j];
 
+      const haveCommonDay = itemA.daysOfWeek.some((d) => itemB.daysOfWeek.includes(d));
+
       if (
-        itemA.dayOfWeek === itemB.dayOfWeek &&
+        haveCommonDay &&
         doTimesOverlap(itemA.startTime, itemA.endTime, itemB.startTime, itemB.endTime)
       ) {
         conflictingIds.add(itemA.id);
@@ -210,7 +212,7 @@ export const DEMO_SCHEDULES: ScheduleItem[] = [
     id: 'demo-1',
     title: 'Morning Team Standup',
     description: 'Daily sync with development and design team',
-    dayOfWeek: 1, // Mon
+    daysOfWeek: [1, 2, 3, 4, 5], // Mon-Fri
     startTime: '09:00',
     endTime: '09:30',
     category: 'meeting',
@@ -221,7 +223,7 @@ export const DEMO_SCHEDULES: ScheduleItem[] = [
     id: 'demo-2',
     title: 'Deep Work / Coding',
     description: 'Focus on core features implementation',
-    dayOfWeek: 1, // Mon
+    daysOfWeek: [1, 3, 5], // Mon, Wed, Fri
     startTime: '10:00',
     endTime: '12:00',
     category: 'work',
@@ -232,7 +234,7 @@ export const DEMO_SCHEDULES: ScheduleItem[] = [
     id: 'demo-3',
     title: 'Gym & Cardio Session',
     description: 'Strength training workout',
-    dayOfWeek: 2, // Tue
+    daysOfWeek: [2, 4], // Tue, Thu
     startTime: '08:00',
     endTime: '09:30',
     category: 'fitness',
@@ -243,7 +245,7 @@ export const DEMO_SCHEDULES: ScheduleItem[] = [
     id: 'demo-4',
     title: 'UI Design & Next.js Study',
     description: 'Learn modern Web APIs and CSS grid',
-    dayOfWeek: 3, // Wed
+    daysOfWeek: [3], // Wed
     startTime: '13:00',
     endTime: '15:00',
     category: 'study',
@@ -254,7 +256,7 @@ export const DEMO_SCHEDULES: ScheduleItem[] = [
     id: 'demo-5',
     title: 'Dinner & Relaxation',
     description: 'Weekly team social night',
-    dayOfWeek: 5, // Fri
+    daysOfWeek: [5], // Fri
     startTime: '18:00',
     endTime: '20:00',
     category: 'personal',

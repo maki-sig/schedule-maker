@@ -39,7 +39,7 @@ export default function Home() {
   const [isModalOpen, setIsModalOpen] = useState(false);
   const [editingSchedule, setEditingSchedule] = useState<ScheduleItem | null>(null);
   const [prefilledTimeframe, setPrefilledTimeframe] = useState<{
-    dayOfWeek: number;
+    daysOfWeek: number[];
     startTime: string;
     endTime: string;
   } | null>(null);
@@ -83,7 +83,7 @@ export default function Home() {
   };
 
   const handleConfirmBoxSelection = (selection: {
-    dayOfWeek: number;
+    daysOfWeek: number[];
     startTime: string;
     endTime: string;
   }) => {
@@ -154,7 +154,7 @@ export default function Home() {
       />
 
       {/* Main Weekly Timetable Grid */}
-      <main className="flex-1 w-full max-w-[96%] xl:max-w-[1700px] mx-auto p-3 sm:p-6">
+      <main className="flex-1 w-full max-w-5xl mx-auto p-2 sm:p-4">
         <WeeklyTimetableGrid
           gridConfig={gridConfig}
           schedules={schedules}

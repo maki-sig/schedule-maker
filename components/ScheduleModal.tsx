@@ -11,7 +11,7 @@ interface ScheduleModalProps {
   onSave: (schedule: Omit<ScheduleItem, 'id' | 'createdAt'> | ScheduleItem) => void;
   onDelete?: (id: string) => void;
   initialData?: ScheduleItem | null;
-  prefilledTimeframe?: { dayOfWeek: number; startTime: string; endTime: string } | null;
+  prefilledTimeframe?: { daysOfWeek: number[]; startTime: string; endTime: string } | null;
 }
 
 export const ScheduleModal: React.FC<ScheduleModalProps> = ({
@@ -24,7 +24,7 @@ export const ScheduleModal: React.FC<ScheduleModalProps> = ({
 }) => {
   const [title, setTitle] = useState('');
   const [description, setDescription] = useState('');
-  const [dayOfWeek, setDayOfWeek] = useState<number>(1); // Default Monday
+  const [daysOfWeek, setDaysOfWeek] = useState<number[]>([1]); // Default Monday
   const [startTime, setStartTime] = useState('09:00');
   const [endTime, setEndTime] = useState('10:00');
   const [category, setCategory] = useState<CategoryId>('work');
@@ -34,21 +34,21 @@ export const ScheduleModal: React.FC<ScheduleModalProps> = ({
     if (initialData) {
       setTitle(initialData.title);
       setDescription(initialData.description || '');
-      setDayOfWeek(initialData.dayOfWeek);
+      setDaysOfWeek(initialData.daysOfWeek || [1]);
       setStartTime(initialData.startTime);
       setEndTime(initialData.endTime);
       setCategory(initialData.category);
     } else if (prefilledTimeframe) {
       setTitle('');
       setDescription('');
-      setDayOfWeek(prefilledTimeframe.dayOfWeek);
+      setDaysOfWeek(prefilledTimeframe.daysOfWeek || [1]);
       setStartTime(prefilledTimeframe.startTime);
       setEndTime(prefilledTimeframe.endTime);
       setCategory('work');
     } else {
       setTitle('');
       setDescription('');
-      setDayOfWeek(1);
+      setDaysOfWeek([1]);
       setStartTime('09:00');
       setEndTime('10:00');
       setCategory('work');
@@ -57,6 +57,17 @@ export const ScheduleModal: React.FC<ScheduleModalProps> = ({
   }, [initialData, prefilledTimeframe, isOpen]);
 
   if (!isOpen) return null;
+
+  const toggleDay = (dayId: number) => {
+    setDaysOfWeek((prev) => {
+      if (prev.includes(dayId)) {
+        if (prev.length === 1) return prev; // Keep at least one day selected
+        return prev.filter((d) => d !== dayId).sort((a, b) => a - b);
+      } else {
+        return [...prev, dayId].sort((a, b) => a - b);
+      }
+    });
+  };
 
   const handleFormSubmit = (e: React.FormEvent) => {
     e.preventDefault();
@@ -74,11 +85,16 @@ export const ScheduleModal: React.FC<ScheduleModalProps> = ({
       return;
     }
 
+    if (daysOfWeek.length === 0) {
+      setErrorMsg('Please select at least one day.');
+      return;
+    }
+
     const payload = {
       ...(initialData ? { id: initialData.id, createdAt: initialData.createdAt } : {}),
       title: title.trim(),
       description: description.trim() || undefined,
-      dayOfWeek,
+      daysOfWeek,
       startTime,
       endTime,
       category,
@@ -91,7 +107,9 @@ export const ScheduleModal: React.FC<ScheduleModalProps> = ({
 
   const durationStr = getDurationString(startTime, endTime);
   const selectedCategoryObj = CATEGORIES[category];
-  const selectedDayObj = DAYS_OF_WEEK.find((d) => d.id === dayOfWeek);
+  const selectedDaysLabels = DAYS_OF_WEEK.filter((d) => daysOfWeek.includes(d.id))
+    .map((d) => d.short)
+    .join(', ');
 
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/60 backdrop-blur-sm animate-in fade-in duration-200">
@@ -109,7 +127,7 @@ export const ScheduleModal: React.FC<ScheduleModalProps> = ({
               </h2>
               {prefilledTimeframe && !initialData && (
                 <p className="text-xs text-blue-600 dark:text-blue-400 font-semibold mt-0.5">
-                  Highlighted: {selectedDayObj?.full} ({startTime} – {endTime})
+                  Highlighted: {selectedDaysLabels} ({startTime} – {endTime})
                 </p>
               )}
             </div>
@@ -150,16 +168,16 @@ export const ScheduleModal: React.FC<ScheduleModalProps> = ({
           {/* Day Selection */}
           <div>
             <label className="block text-xs font-bold uppercase tracking-wider text-zinc-600 dark:text-zinc-400 mb-2">
-              <Calendar className="w-4 h-4 inline mr-1 text-emerald-500" /> Day of Week
+              <Calendar className="w-4 h-4 inline mr-1 text-emerald-500" /> Day of Week (Select multiple)
             </label>
             <div className="flex flex-wrap gap-1.5">
               {DAYS_OF_WEEK.map((day) => {
-                const isSelected = dayOfWeek === day.id;
+                const isSelected = daysOfWeek.includes(day.id);
                 return (
                   <button
                     key={day.id}
                     type="button"
-                    onClick={() => setDayOfWeek(day.id)}
+                    onClick={() => toggleDay(day.id)}
                     className={`flex-1 py-2.5 px-2 text-xs font-bold rounded-xl border transition-all cursor-pointer ${
                       isSelected
                         ? 'bg-blue-600 border-blue-600 text-white shadow-sm'

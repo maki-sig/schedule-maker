@@ -21,7 +21,7 @@ export interface ScheduleItem {
   id: string;
   title: string;
   description?: string;
-  dayOfWeek: number; // 0 = Sun, 1 = Mon, ..., 6 = Sat
+  daysOfWeek: number[]; // e.g. [1, 3, 5] for Mon, Wed, Fri
   startTime: string; // "HH:mm"
   endTime: string;   // "HH:mm"
   category: CategoryId;
