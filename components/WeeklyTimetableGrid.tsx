@@ -311,17 +311,18 @@ export const WeeklyTimetableGrid: React.FC<WeeklyTimetableGridProps> = ({
                           style={{
                             top: pos.top,
                             height: pos.height,
+                            borderLeftColor: categoryObj.color,
                             backgroundColor: categoryObj.bgLight,
-                            borderColor: isConflict ? '#ef4444' : categoryObj.borderColor,
+                            borderColor: isConflict ? '#f43f5e' : categoryObj.borderColor,
                           }}
-                          className={`absolute left-1 right-1 rounded-lg p-2 border text-xs shadow-md transition-all hover:scale-[1.02] hover:z-30 cursor-pointer overflow-hidden flex flex-col justify-between pointer-events-auto ${
+                          className={`absolute left-[3px] right-[3px] rounded-r-lg rounded-l-[4px] p-2 border-y border-r border-l-[3px] text-xs shadow-sm hover:shadow-md transition-all hover:scale-[1.01] hover:z-30 cursor-pointer overflow-hidden flex flex-col justify-between pointer-events-auto ${
                             isConflict ? 'ring-2 ring-rose-500 animate-pulse' : ''
                           }`}
                         >
                           <div>
                             <div className="flex items-start justify-between gap-1">
                               <h4
-                                className="font-bold truncate text-zinc-900 leading-snug"
+                                className="font-bold truncate text-zinc-900 dark:text-zinc-100 leading-snug tracking-tight"
                                 style={{ color: categoryObj.textColor }}
                               >
                                 {item.title}
@@ -331,7 +332,7 @@ export const WeeklyTimetableGrid: React.FC<WeeklyTimetableGridProps> = ({
                               )}
                             </div>
 
-                            <div className="text-[10px] font-semibold text-zinc-600 dark:text-zinc-400 mt-0.5">
+                            <div className="text-[10px] font-bold text-zinc-500 dark:text-zinc-400 mt-0.5 leading-none">
                               {formatTime12h(item.startTime)} - {formatTime12h(item.endTime)}
                             </div>
 

@@ -154,7 +154,7 @@ export default function Home() {
       />
 
       {/* Main Weekly Timetable Grid */}
-      <main className="flex-1 w-full mx-auto px-3 sm:px-6 lg:px-8 xl:px-12 mt-6">
+      <main className="flex-1 w-full max-w-6xl mx-auto px-4 sm:px-6 py-4 flex flex-col justify-center items-center min-h-[calc(100vh-80px)]">
         <WeeklyTimetableGrid
           gridConfig={gridConfig}
           schedules={schedules}

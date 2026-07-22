@@ -106,27 +106,25 @@ export const ScheduleModal: React.FC<ScheduleModalProps> = ({
   };
 
   const durationStr = getDurationString(startTime, endTime);
-  const selectedCategoryObj = CATEGORIES[category];
   const selectedDaysLabels = DAYS_OF_WEEK.filter((d) => daysOfWeek.includes(d.id))
     .map((d) => d.short)
     .join(', ');
 
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/60 backdrop-blur-sm animate-in fade-in duration-200">
-      <div className="w-full max-w-xl bg-white dark:bg-zinc-900 rounded-lg border border-zinc-200 dark:border-zinc-800 shadow-2xl overflow-hidden flex flex-col max-h-[90vh]">
+      <div className="w-full max-w-md bg-white dark:bg-zinc-900 rounded-2xl border border-zinc-200 dark:border-zinc-800 shadow-2xl overflow-hidden flex flex-col max-h-[90vh]">
         {/* Header */}
         <div className="px-6 py-5 border-b border-zinc-100 dark:border-zinc-800/80 flex items-center justify-between bg-zinc-50/50 dark:bg-zinc-900/50">
           <div className="flex items-center gap-3">
-            <div
-              className="w-4 h-4 rounded-full"
-              style={{ backgroundColor: selectedCategoryObj.color }}
-            />
+            <div className="p-2 rounded-lg bg-blue-50 dark:bg-blue-950/50 text-blue-600 dark:text-blue-400">
+              <Calendar className="w-5 h-5" />
+            </div>
             <div>
-              <h2 className="text-xl font-extrabold text-zinc-900 dark:text-zinc-100">
-                {initialData ? 'Edit Schedule' : 'New Weekly Schedule Item'}
+              <h2 className="text-lg font-bold text-zinc-900 dark:text-zinc-100">
+                {initialData ? 'Edit Schedule Item' : 'New Timetable Entry'}
               </h2>
               {prefilledTimeframe && !initialData && (
-                <p className="text-xs text-blue-600 dark:text-blue-400 font-semibold mt-0.5">
+                <p className="text-xs text-blue-650 dark:text-blue-400 font-semibold mt-0.5">
                   Highlighted: {selectedDaysLabels} ({startTime} – {endTime})
                 </p>
               )}
@@ -134,43 +132,43 @@ export const ScheduleModal: React.FC<ScheduleModalProps> = ({
           </div>
           <button
             onClick={onClose}
-            className="p-2 text-zinc-400 hover:text-zinc-600 dark:hover:text-zinc-200 rounded-lg transition-colors cursor-pointer"
+            className="p-1.5 text-zinc-400 hover:text-zinc-650 dark:hover:text-zinc-200 rounded-lg hover:bg-zinc-100 dark:hover:bg-zinc-800 transition-colors cursor-pointer"
           >
             <X className="w-5 h-5" />
           </button>
         </div>
 
         {/* Scrollable Form Body */}
-        <form onSubmit={handleFormSubmit} className="p-6 overflow-y-auto space-y-6 flex-1">
+        <form onSubmit={handleFormSubmit} className="p-6 overflow-y-auto space-y-5 flex-1">
           {errorMsg && (
-            <div className="flex items-center gap-2 p-3.5 bg-rose-50 dark:bg-rose-950/40 border border-rose-200 dark:border-rose-800 text-rose-700 dark:text-rose-300 rounded-lg text-sm font-semibold">
-              <AlertCircle className="w-5 h-5 shrink-0" />
+            <div className="flex items-center gap-2.5 p-3.5 bg-rose-50 dark:bg-rose-950/40 border border-rose-200 dark:border-rose-800 text-rose-700 dark:text-rose-300 rounded-xl text-sm font-semibold">
+              <AlertCircle className="w-4 h-4 shrink-0" />
               <span>{errorMsg}</span>
             </div>
           )}
 
           {/* Schedule Name */}
           <div>
-            <label className="block text-xs font-bold uppercase tracking-wider text-zinc-600 dark:text-zinc-400 mb-2">
-              Schedule Name / Event Title <span className="text-rose-500">*</span>
+            <label className="block text-xs font-bold uppercase tracking-wider text-zinc-500 dark:text-zinc-400 mb-1.5">
+              Event Title <span className="text-rose-500">*</span>
             </label>
             <input
               type="text"
               required
               autoFocus
-              placeholder="e.g. CS101 Lecture, Gym Workout, Weekly Standup"
+              placeholder="e.g. CS101 Lecture, Gym Workout, Weekly Sync"
               value={title}
               onChange={(e) => setTitle(e.target.value)}
-              className="w-full px-4 py-3 rounded-lg bg-zinc-50 dark:bg-zinc-800/60 border border-zinc-200 dark:border-zinc-700/80 text-zinc-900 dark:text-zinc-100 placeholder-zinc-400 focus:outline-none focus:ring-2 focus:ring-blue-500 transition-all text-base font-medium"
+              className="w-full px-4 py-2.5 rounded-xl bg-zinc-50 dark:bg-zinc-800/40 border border-zinc-200 dark:border-zinc-700 text-zinc-900 dark:text-zinc-100 placeholder-zinc-400 focus:outline-none focus:ring-2 focus:ring-blue-500/80 focus:border-transparent transition-all text-sm font-medium"
             />
           </div>
 
           {/* Day Selection */}
           <div>
-            <label className="block text-xs font-bold uppercase tracking-wider text-zinc-600 dark:text-zinc-400 mb-2">
-              <Calendar className="w-4 h-4 inline mr-1 text-emerald-500" /> Day of Week (Select multiple)
+            <label className="block text-xs font-bold uppercase tracking-wider text-zinc-500 dark:text-zinc-400 mb-2">
+              Days of Week
             </label>
-            <div className="flex flex-wrap gap-1.5">
+            <div className="flex gap-1">
               {DAYS_OF_WEEK.map((day) => {
                 const isSelected = daysOfWeek.includes(day.id);
                 return (
@@ -178,10 +176,10 @@ export const ScheduleModal: React.FC<ScheduleModalProps> = ({
                     key={day.id}
                     type="button"
                     onClick={() => toggleDay(day.id)}
-                    className={`flex-1 py-2.5 px-2 text-xs font-bold rounded-lg border transition-all cursor-pointer ${
+                    className={`flex-1 py-2 text-xs font-bold rounded-lg border transition-all cursor-pointer ${
                       isSelected
                         ? 'bg-blue-600 border-blue-600 text-white shadow-sm'
-                        : 'bg-zinc-50 dark:bg-zinc-800/80 border-zinc-200 dark:border-zinc-700 text-zinc-600 dark:text-zinc-400 hover:border-zinc-300'
+                        : 'bg-zinc-50 dark:bg-zinc-800/40 border-zinc-200 dark:border-zinc-700 text-zinc-500 dark:text-zinc-400 hover:bg-zinc-100 dark:hover:bg-zinc-800'
                     }`}
                   >
                     {day.short}
@@ -192,19 +190,19 @@ export const ScheduleModal: React.FC<ScheduleModalProps> = ({
           </div>
 
           {/* Timeframe Selection */}
-          <div className="p-4 rounded-lg bg-zinc-50 dark:bg-zinc-800/40 border border-zinc-200/80 dark:border-zinc-700/60 space-y-3">
+          <div className="p-4 rounded-xl bg-zinc-50 dark:bg-zinc-800/20 border border-zinc-200 dark:border-zinc-700/60 space-y-3">
             <div className="flex items-center justify-between">
-              <span className="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-zinc-600 dark:text-zinc-400">
-                <Clock className="w-4 h-4 text-blue-500" /> Calculated Timeframe
+              <span className="text-xs font-bold uppercase tracking-wider text-zinc-500 dark:text-zinc-400 flex items-center gap-1.5">
+                <Clock className="w-3.5 h-3.5 text-blue-500" /> Timeframe
               </span>
-              <span className="text-xs font-bold px-2.5 py-1 rounded-full bg-blue-100 dark:bg-blue-900/50 text-blue-700 dark:text-blue-300">
-                Duration: {durationStr}
+              <span className="text-[10px] font-bold px-2 py-0.5 rounded-md bg-blue-100 dark:bg-blue-900/50 text-blue-700 dark:text-blue-300">
+                {durationStr}
               </span>
             </div>
 
             <div className="grid grid-cols-2 gap-4">
               <div>
-                <label className="block text-xs font-medium text-zinc-500 dark:text-zinc-400 mb-1">
+                <label className="block text-[11px] font-medium text-zinc-400 mb-1">
                   Start Time
                 </label>
                 <input
@@ -212,12 +210,12 @@ export const ScheduleModal: React.FC<ScheduleModalProps> = ({
                   required
                   value={startTime}
                   onChange={(e) => setStartTime(e.target.value)}
-                  className="w-full px-3 py-2.5 rounded-lg bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-700 text-zinc-900 dark:text-zinc-100 text-sm font-semibold focus:ring-2 focus:ring-blue-500 focus:outline-none"
+                  className="w-full px-3 py-2 rounded-lg bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-700 text-zinc-900 dark:text-zinc-100 text-xs font-semibold focus:ring-2 focus:ring-blue-500 focus:outline-none"
                 />
               </div>
 
               <div>
-                <label className="block text-xs font-medium text-zinc-500 dark:text-zinc-400 mb-1">
+                <label className="block text-[11px] font-medium text-zinc-400 mb-1">
                   End Time
                 </label>
                 <input
@@ -225,55 +223,23 @@ export const ScheduleModal: React.FC<ScheduleModalProps> = ({
                   required
                   value={endTime}
                   onChange={(e) => setEndTime(e.target.value)}
-                  className="w-full px-3 py-2.5 rounded-lg bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-700 text-zinc-900 dark:text-zinc-100 text-sm font-semibold focus:ring-2 focus:ring-blue-500 focus:outline-none"
+                  className="w-full px-3 py-2 rounded-lg bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-700 text-zinc-900 dark:text-zinc-100 text-xs font-semibold focus:ring-2 focus:ring-blue-500 focus:outline-none"
                 />
               </div>
             </div>
           </div>
 
-          {/* Category Tag Selection */}
-          <div>
-            <label className="block text-xs font-bold uppercase tracking-wider text-zinc-600 dark:text-zinc-400 mb-2">
-              <Tag className="w-4 h-4 inline mr-1 text-amber-500" /> Category Tag
-            </label>
-            <div className="grid grid-cols-2 sm:grid-cols-3 gap-2">
-              {(Object.keys(CATEGORIES) as CategoryId[]).map((catId) => {
-                const cat = CATEGORIES[catId];
-                const isSelected = category === catId;
-                return (
-                  <button
-                    key={catId}
-                    type="button"
-                    onClick={() => setCategory(catId)}
-                    className={`flex items-center gap-2.5 p-2.5 rounded-lg border text-xs font-medium text-left transition-all cursor-pointer ${
-                      isSelected
-                        ? 'border-zinc-900 dark:border-zinc-100 bg-zinc-100 dark:bg-zinc-800 font-bold'
-                        : 'border-zinc-200 dark:border-zinc-800 hover:border-zinc-300 dark:hover:border-zinc-700 bg-white dark:bg-zinc-900/50'
-                    }`}
-                  >
-                    <span
-                      className="w-3.5 h-3.5 rounded-full shrink-0"
-                      style={{ backgroundColor: cat.color }}
-                    />
-                    <span className="truncate text-zinc-800 dark:text-zinc-200">{cat.name}</span>
-                    {isSelected && <Check className="w-3.5 h-3.5 ml-auto text-blue-500" />}
-                  </button>
-                );
-              })}
-            </div>
-          </div>
-
           {/* Description / Notes */}
           <div>
-            <label className="block text-xs font-bold uppercase tracking-wider text-zinc-600 dark:text-zinc-400 mb-2">
-              <FileText className="w-4 h-4 inline mr-1 text-purple-500" /> Description / Notes (Optional)
+            <label className="block text-xs font-bold uppercase tracking-wider text-zinc-500 dark:text-zinc-400 mb-1.5">
+              Description / Notes (Optional)
             </label>
             <textarea
               rows={3}
-              placeholder="Add extra details, location, or notes..."
+              placeholder="Add details, locations, links..."
               value={description}
               onChange={(e) => setDescription(e.target.value)}
-              className="w-full px-4 py-2.5 rounded-lg bg-zinc-50 dark:bg-zinc-800/60 border border-zinc-200 dark:border-zinc-700 text-zinc-900 dark:text-zinc-100 text-sm placeholder-zinc-400 focus:ring-2 focus:ring-blue-500 focus:outline-none font-medium"
+              className="w-full px-4 py-2.5 rounded-xl bg-zinc-50 dark:bg-zinc-800/40 border border-zinc-200 dark:border-zinc-700 text-zinc-900 dark:text-zinc-100 text-xs placeholder-zinc-400 focus:ring-2 focus:ring-blue-500 focus:outline-none font-medium resize-none"
             />
           </div>
 
