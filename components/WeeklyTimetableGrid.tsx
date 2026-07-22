@@ -11,7 +11,7 @@ import {
   timeToMinutes,
   formatTime12h,
 } from '@/utils/timeUtils';
-import { Check, X, Plus, AlertCircle, Sparkles, Clock, MousePointer2, Camera, FileDown } from 'lucide-react';
+import { Check, X, Plus, AlertCircle, Sparkles, Clock, MousePointer2 } from 'lucide-react';
 
 interface WeeklyTimetableGridProps {
   gridConfig: GridConfig;
@@ -176,62 +176,7 @@ export const WeeklyTimetableGrid: React.FC<WeeklyTimetableGridProps> = ({
     };
   };
 
-  const [isExporting, setIsExporting] = useState(false);
-
-  const exportPNG = async () => {
-    setIsExporting(true);
-    try {
-      const html2canvas = (await import('html2canvas')).default;
-      const element = document.getElementById('timetable-capture-area');
-      if (!element) return;
-
-      const canvas = await html2canvas(element, {
-        scale: 2.5,
-        useCORS: true,
-        backgroundColor: document.documentElement.classList.contains('dark') ? '#09090b' : '#ffffff',
-      });
-
-      const image = canvas.toDataURL('image/png');
-      const link = document.createElement('a');
-      link.href = image;
-      link.download = `weekly_timetable_${new Date().toISOString().slice(0, 10)}.png`;
-      link.click();
-    } catch (e) {
-      console.error('Failed to export PNG', e);
-    } finally {
-      setIsExporting(false);
-    }
-  };
-
-  const exportPDF = async () => {
-    setIsExporting(true);
-    try {
-      const html2canvas = (await import('html2canvas')).default;
-      const { jsPDF } = await import('jspdf');
-      const element = document.getElementById('timetable-capture-area');
-      if (!element) return;
-
-      const canvas = await html2canvas(element, {
-        scale: 2.5,
-        useCORS: true,
-        backgroundColor: document.documentElement.classList.contains('dark') ? '#09090b' : '#ffffff',
-      });
-
-      const imgData = canvas.toDataURL('image/png');
-      const pdf = new jsPDF({
-        orientation: 'landscape',
-        unit: 'px',
-        format: [canvas.width / 2.5, canvas.height / 2.5],
-      });
-
-      pdf.addImage(imgData, 'PNG', 0, 0, canvas.width / 2.5, canvas.height / 2.5);
-      pdf.save(`weekly_timetable_${new Date().toISOString().slice(0, 10)}.pdf`);
-    } catch (e) {
-      console.error('Failed to export PDF', e);
-    } finally {
-      setIsExporting(false);
-    }
-  };
+  // Export functionality removed (UI buttons deleted). Functions kept out to avoid unused dynamic imports.
 
   const activeDays = useMemo(() => {
     if (!gridConfig.selectedDays || gridConfig.selectedDays.length === 0) {
@@ -252,32 +197,18 @@ export const WeeklyTimetableGrid: React.FC<WeeklyTimetableGridProps> = ({
   };
 
   return (
-    <div className="w-full flex flex-col lg:flex-row gap-6 items-start">
+    <div className="w-full flex flex-col gap-6 lg:flex-row items-start lg:pr-72">
       {/* Main Grid Visualizer */}
       <div
         ref={gridRef}
         id="timetable-capture-area"
-        className="flex-1 w-full bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 rounded-3xl shadow-xl overflow-hidden flex flex-col relative select-none h-[calc(100vh-170px)] min-h-[450px] max-h-[750px]"
+        style={{ aspectRatio: '16/9' }}
+        className="min-w-0 bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 rounded-lg shadow-xl overflow-hidden flex flex-col relative select-none w-[1000px] h-[600px] max-w-full mx-auto self-center"
       >
         {/* Header Row: Days of Week */}
         <div style={gridColumnsStyle} className="border-b border-zinc-200 dark:border-zinc-800 bg-zinc-50 dark:bg-zinc-900/90 sticky top-0 z-20">
           <div className="p-1.5 text-center text-xs font-bold uppercase tracking-wider text-zinc-400 border-r border-zinc-200 dark:border-zinc-800 flex items-center justify-center gap-1.5 bg-zinc-50 dark:bg-zinc-900/90">
-            <button
-              onClick={exportPNG}
-              disabled={isExporting}
-              title="Export as PNG image (table only)"
-              className="p-1.5 rounded-lg bg-zinc-100 hover:bg-zinc-200 dark:bg-zinc-800 dark:hover:bg-zinc-700 text-zinc-700 dark:text-zinc-300 transition-colors shadow-sm disabled:opacity-50 cursor-pointer"
-            >
-              <Camera className="w-3.5 h-3.5" />
-            </button>
-            <button
-              onClick={exportPDF}
-              disabled={isExporting}
-              title="Export as PDF file (table only)"
-              className="p-1.5 rounded-lg bg-zinc-100 hover:bg-zinc-200 dark:bg-zinc-800 dark:hover:bg-zinc-700 text-zinc-700 dark:text-zinc-300 transition-colors shadow-sm disabled:opacity-50 cursor-pointer"
-            >
-              <FileDown className="w-3.5 h-3.5" />
-            </button>
+            {/* Export buttons removed as requested */}
           </div>
           {activeDays.map((day) => {
             const isSelectedDay = selectionInfo?.dayOfWeek === day.id;
@@ -383,7 +314,7 @@ export const WeeklyTimetableGrid: React.FC<WeeklyTimetableGridProps> = ({
                             backgroundColor: categoryObj.bgLight,
                             borderColor: isConflict ? '#ef4444' : categoryObj.borderColor,
                           }}
-                          className={`absolute left-1 right-1 rounded-xl p-2 border text-xs shadow-md transition-all hover:scale-[1.02] hover:z-30 cursor-pointer overflow-hidden flex flex-col justify-between pointer-events-auto ${
+                          className={`absolute left-1 right-1 rounded-lg p-2 border text-xs shadow-md transition-all hover:scale-[1.02] hover:z-30 cursor-pointer overflow-hidden flex flex-col justify-between pointer-events-auto ${
                             isConflict ? 'ring-2 ring-rose-500 animate-pulse' : ''
                           }`}
                         >
@@ -427,7 +358,7 @@ export const WeeklyTimetableGrid: React.FC<WeeklyTimetableGridProps> = ({
       </div>
 
       {/* Permanent Selection Panel Side Panel */}
-      <div className="w-full lg:w-72 shrink-0 bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 rounded-3xl p-5 shadow-xl flex flex-col h-[calc(100vh-170px)] min-h-[450px] max-h-[750px] justify-between select-none">
+      <div className="w-full lg:w-72 bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 rounded-lg p-4 shadow-xl flex flex-col h-full lg:h-[calc(100vh-3.5rem)] min-h-[450px] justify-start select-none lg:fixed lg:right-0 lg:top-[3.5rem] lg:shadow-2xl">
         {selectionInfo ? (
           <>
             <div className="flex items-center gap-2.5 pb-3 border-b border-zinc-100 dark:border-zinc-800">
@@ -437,7 +368,7 @@ export const WeeklyTimetableGrid: React.FC<WeeklyTimetableGridProps> = ({
               <h3 className="text-sm font-bold text-zinc-900 dark:text-zinc-100">Selection Active</h3>
             </div>
 
-            <div className="space-y-4 py-4 flex-1">
+            <div className="space-y-3 py-3">
               <div>
                 <span className="text-[10px] font-bold uppercase tracking-wider text-zinc-400 block">Selected Day</span>
                 <span className="text-sm font-extrabold text-blue-600 dark:text-blue-400 mt-1 block">
@@ -454,23 +385,23 @@ export const WeeklyTimetableGrid: React.FC<WeeklyTimetableGridProps> = ({
 
               <div>
                 <span className="text-[10px] font-bold uppercase tracking-wider text-zinc-400 block">Calculated Duration</span>
-                <span className="text-xs font-bold px-2.5 py-1 rounded-xl bg-blue-50 dark:bg-blue-950/40 text-blue-700 dark:text-blue-300 border border-blue-100 dark:border-blue-900/40 inline-block mt-1">
+                <span className="text-xs font-bold px-2.5 py-1 rounded-lg bg-blue-50 dark:bg-blue-950/40 text-blue-700 dark:text-blue-300 border border-blue-100 dark:border-blue-900/40 inline-block mt-1">
                   {selectionInfo.duration}
                 </span>
               </div>
             </div>
 
-            <div className="pt-4 border-t border-zinc-100 dark:border-zinc-800 space-y-2">
+            <div className="mt-1 pt-3 border-t border-zinc-100 dark:border-zinc-800 space-y-2">
               <button
                 onClick={handleConfirm}
-                className="w-full py-3 rounded-2xl text-xs font-bold text-white bg-blue-600 hover:bg-blue-700 active:bg-blue-800 shadow-lg shadow-blue-500/25 transition-all hover:scale-[1.01] flex items-center justify-center gap-1.5 cursor-pointer"
+                className="w-full py-3 rounded-lg text-xs font-bold text-white bg-blue-600 hover:bg-blue-700 active:bg-blue-800 shadow-lg shadow-blue-500/25 transition-all hover:scale-[1.01] flex items-center justify-center gap-1.5 cursor-pointer"
               >
                 <Check className="w-4 h-4" />
                 Confirm Selection
               </button>
               <button
                 onClick={clearSelection}
-                className="w-full py-2.5 rounded-2xl text-xs font-bold text-zinc-500 hover:text-zinc-700 dark:text-zinc-400 dark:hover:text-zinc-200 hover:bg-zinc-50 dark:hover:bg-zinc-800 transition-all cursor-pointer"
+                className="w-full py-2.5 rounded-lg text-xs font-bold text-zinc-500 hover:text-zinc-700 dark:text-zinc-400 dark:hover:text-zinc-200 hover:bg-zinc-50 dark:hover:bg-zinc-800 transition-all cursor-pointer"
               >
                 Clear Selection
               </button>
@@ -485,7 +416,7 @@ export const WeeklyTimetableGrid: React.FC<WeeklyTimetableGridProps> = ({
               <h3 className="text-sm font-bold text-zinc-900 dark:text-zinc-100">Selection Panel</h3>
             </div>
 
-            <div className="flex flex-col items-center justify-center text-center p-4 flex-1">
+            <div className="flex flex-col items-center justify-center text-center p-3 flex-1">
               <div className="w-12 h-12 rounded-full bg-blue-50 dark:bg-blue-950/40 text-blue-500 dark:text-blue-400 flex items-center justify-center mb-3 animate-pulse">
                 <MousePointer2 className="w-5 h-5" />
               </div>
@@ -495,8 +426,8 @@ export const WeeklyTimetableGrid: React.FC<WeeklyTimetableGridProps> = ({
               </p>
             </div>
 
-            <div className="pt-4 border-t border-zinc-100 dark:border-zinc-800">
-              <div className="bg-zinc-50 dark:bg-zinc-850 p-3 rounded-2xl border border-zinc-200/50 dark:border-zinc-800/50 text-center">
+            <div className="mt-2 pt-3 border-t border-zinc-100 dark:border-zinc-800">
+              <div className="bg-zinc-50 dark:bg-zinc-850 p-3 rounded-lg border border-zinc-200/50 dark:border-zinc-800/50 text-center">
                 <span className="text-[9px] font-bold text-zinc-400 uppercase tracking-wider block">Timetable Helper</span>
                 <p className="text-[10px] text-zinc-500 dark:text-zinc-400 mt-1 leading-normal">
                   💡 Double-click or click-drag to choose exactly which time slot to schedule.

@@ -83,9 +83,9 @@ export const ConfigPrompt: React.FC<ConfigPromptProps> = ({
 
   return (
     <div className="flex flex-col items-center justify-center min-h-[80vh] px-4 py-12 text-center animate-in fade-in zoom-in-95 duration-300">
-      <div className="w-full max-w-lg bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 rounded-3xl shadow-2xl p-8 relative overflow-hidden">
+      <div className="w-full max-w-lg bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 rounded-lg shadow-2xl p-8 relative overflow-hidden">
         {/* Header Icon */}
-        <div className="mx-auto w-16 h-16 rounded-2xl bg-gradient-to-tr from-blue-600 to-indigo-500 text-white flex items-center justify-center shadow-lg shadow-blue-500/25 mb-6">
+        <div className="mx-auto w-16 h-16 rounded-lg bg-gradient-to-tr from-blue-600 to-indigo-500 text-white flex items-center justify-center shadow-lg shadow-blue-500/25 mb-6">
           <Sliders className="w-8 h-8" />
         </div>
 
@@ -98,7 +98,7 @@ export const ConfigPrompt: React.FC<ConfigPromptProps> = ({
 
         <form onSubmit={handleSubmit} className="mt-8 space-y-6 text-left">
           {errorMsg && (
-            <div className="p-3.5 bg-rose-50 dark:bg-rose-950/40 border border-rose-200 dark:border-rose-800 text-rose-700 dark:text-rose-300 rounded-2xl text-xs font-semibold text-center">
+            <div className="p-3.5 bg-rose-50 dark:bg-rose-950/40 border border-rose-200 dark:border-rose-800 text-rose-700 dark:text-rose-300 rounded-lg text-xs font-semibold text-center">
               {errorMsg}
             </div>
           )}
@@ -137,7 +137,7 @@ export const ConfigPrompt: React.FC<ConfigPromptProps> = ({
                     key={day.id}
                     type="button"
                     onClick={() => toggleDay(day.id)}
-                    className={`flex-1 py-2.5 px-2 text-xs font-bold rounded-xl border transition-all cursor-pointer ${
+                    className={`flex-1 py-2.5 px-2 text-xs font-bold rounded-lg border transition-all cursor-pointer ${
                       isSelected
                         ? 'bg-blue-600 border-blue-600 text-white shadow-sm'
                         : 'bg-zinc-50 dark:bg-zinc-800/80 border-zinc-200 dark:border-zinc-700 text-zinc-500 dark:text-zinc-400 hover:border-zinc-300'
@@ -164,7 +164,7 @@ export const ConfigPrompt: React.FC<ConfigPromptProps> = ({
                   setStartTime(e.target.value);
                   setErrorMsg(null);
                 }}
-                className="w-full px-4 py-3 rounded-2xl bg-zinc-50 dark:bg-zinc-800/80 border border-zinc-200 dark:border-zinc-700 text-zinc-900 dark:text-zinc-100 font-semibold text-base focus:ring-2 focus:ring-blue-500 focus:outline-none"
+                className="w-full px-4 py-3 rounded-lg bg-zinc-50 dark:bg-zinc-800/80 border border-zinc-200 dark:border-zinc-700 text-zinc-900 dark:text-zinc-100 font-semibold text-base focus:ring-2 focus:ring-blue-500 focus:outline-none"
               />
             </div>
 
@@ -180,7 +180,7 @@ export const ConfigPrompt: React.FC<ConfigPromptProps> = ({
                   setEndTime(e.target.value);
                   setErrorMsg(null);
                 }}
-                className="w-full px-4 py-3 rounded-2xl bg-zinc-50 dark:bg-zinc-800/80 border border-zinc-200 dark:border-zinc-700 text-zinc-900 dark:text-zinc-100 font-semibold text-base focus:ring-2 focus:ring-blue-500 focus:outline-none"
+                className="w-full px-4 py-3 rounded-lg bg-zinc-50 dark:bg-zinc-800/80 border border-zinc-200 dark:border-zinc-700 text-zinc-900 dark:text-zinc-100 font-semibold text-base focus:ring-2 focus:ring-blue-500 focus:outline-none"
               />
             </div>
           </div>
@@ -195,7 +195,7 @@ export const ConfigPrompt: React.FC<ConfigPromptProps> = ({
               <button
                 type="button"
                 onClick={() => setIntervalMinutes(30)}
-                className={`py-3.5 px-4 rounded-2xl border text-sm font-bold flex items-center justify-between transition-all cursor-pointer ${
+                className={`py-3.5 px-4 rounded-lg border text-sm font-bold flex items-center justify-between transition-all cursor-pointer ${
                   intervalMinutes === 30
                     ? 'bg-blue-50 dark:bg-blue-950/60 border-blue-600 text-blue-600 dark:text-blue-300 ring-2 ring-blue-500/20'
                     : 'bg-zinc-50 dark:bg-zinc-800/60 border-zinc-200 dark:border-zinc-700 text-zinc-600 dark:text-zinc-400 hover:border-zinc-300'
@@ -208,7 +208,7 @@ export const ConfigPrompt: React.FC<ConfigPromptProps> = ({
               <button
                 type="button"
                 onClick={() => setIntervalMinutes(60)}
-                className={`py-3.5 px-4 rounded-2xl border text-sm font-bold flex items-center justify-between transition-all cursor-pointer ${
+                className={`py-3.5 px-4 rounded-lg border text-sm font-bold flex items-center justify-between transition-all cursor-pointer ${
                   intervalMinutes === 60
                     ? 'bg-blue-50 dark:bg-blue-950/60 border-blue-600 text-blue-600 dark:text-blue-300 ring-2 ring-blue-500/20'
                     : 'bg-zinc-50 dark:bg-zinc-800/60 border-zinc-200 dark:border-zinc-700 text-zinc-600 dark:text-zinc-400 hover:border-zinc-300'
@@ -222,7 +222,7 @@ export const ConfigPrompt: React.FC<ConfigPromptProps> = ({
 
           <button
             type="submit"
-            className="w-full py-4 rounded-2xl text-base font-bold text-white bg-blue-600 hover:bg-blue-700 active:bg-blue-800 shadow-xl shadow-blue-500/25 transition-all hover:scale-[1.01] cursor-pointer flex items-center justify-center gap-2"
+            className="w-full py-4 rounded-lg text-base font-bold text-white bg-blue-600 hover:bg-blue-700 active:bg-blue-800 shadow-xl shadow-blue-500/25 transition-all hover:scale-[1.01] cursor-pointer flex items-center justify-center gap-2"
           >
             <Sparkles className="w-5 h-5" />
             Build Timetable Grid

@@ -36,7 +36,7 @@ export const Toast: React.FC<ToastProps> = ({ toast, onClose }) => {
 
   return (
     <div className="fixed bottom-6 right-6 z-50 animate-in fade-in slide-in-from-bottom-5 duration-300">
-      <div className="flex items-center gap-3 bg-zinc-900/95 dark:bg-zinc-800/95 border border-zinc-700/80 text-zinc-100 px-4 py-3 rounded-xl shadow-2xl backdrop-blur-md max-w-md">
+      <div className="flex items-center gap-3 bg-zinc-900/95 dark:bg-zinc-800/95 border border-zinc-700/80 text-zinc-100 px-4 py-3 rounded-lg shadow-2xl backdrop-blur-md max-w-md">
         {getIcon()}
         <span className="text-sm font-medium text-zinc-200">{toast.message}</span>
 
