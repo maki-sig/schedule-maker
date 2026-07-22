@@ -8,13 +8,11 @@ import { timeToMinutes, DAYS_OF_WEEK } from '@/utils/timeUtils';
 interface ConfigPromptProps {
   initialConfig: GridConfig;
   onSaveConfig: (config: GridConfig) => void;
-  onLoadDemo?: () => void;
 }
 
 export const ConfigPrompt: React.FC<ConfigPromptProps> = ({
   initialConfig,
   onSaveConfig,
-  onLoadDemo,
 }) => {
   const [startTime, setStartTime] = useState(initialConfig.startTime || '08:00');
   const [endTime, setEndTime] = useState(initialConfig.endTime || '18:00');
@@ -228,17 +226,6 @@ export const ConfigPrompt: React.FC<ConfigPromptProps> = ({
             Build Timetable Grid
           </button>
         </form>
-
-        {onLoadDemo && (
-          <div className="mt-4 pt-4 border-t border-zinc-100 dark:border-zinc-800">
-            <button
-              onClick={onLoadDemo}
-              className="text-[10px] font-semibold text-purple-600 dark:text-purple-400 hover:underline cursor-pointer"
-            >
-              Or load demo weekly schedule (Mon-Fri, 08:00 - 20:00)
-            </button>
-          </div>
-        )}
       </div>
     </div>
   );

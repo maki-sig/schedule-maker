@@ -124,7 +124,6 @@ export default function Home() {
           <ConfigPrompt
             initialConfig={gridConfig}
             onSaveConfig={handleSaveGridConfig}
-            onLoadDemo={loadDemoData}
           />
         </main>
         <Toast toast={toast} onClose={closeToast} />
@@ -154,7 +153,7 @@ export default function Home() {
       />
 
       {/* Main Weekly Timetable Grid */}
-      <main className="flex-1 w-full max-w-6xl mx-auto px-4 sm:px-6 py-4 flex flex-col justify-center items-center min-h-[calc(100vh-80px)]">
+      <main className="flex-1 w-full max-w-7xl mx-auto px-4 sm:px-6 py-4 flex flex-col justify-center items-center min-h-[calc(100vh-80px)]">
         <WeeklyTimetableGrid
           gridConfig={gridConfig}
           schedules={schedules}

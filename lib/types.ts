@@ -27,6 +27,9 @@ export interface ScheduleItem {
   category: CategoryId;
   color: string;
   createdAt: number;
+  styleBorderType?: 'left' | 'full' | 'none';
+  styleBorderRadius?: 'none' | 'sm' | 'md' | 'lg';
+  styleOpacity?: number; // opacity level, e.g. 0.1 to 1.0
 }
 
 export interface TimeSlot {

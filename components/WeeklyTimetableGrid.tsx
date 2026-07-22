@@ -222,7 +222,7 @@ export const WeeklyTimetableGrid: React.FC<WeeklyTimetableGridProps> = ({
                 <div className="text-xs font-bold uppercase tracking-wider text-zinc-800 dark:text-zinc-200">
                   {day.full}
                 </div>
-                <div className="text-[10px] text-zinc-400 font-medium mt-0.5">
+                <div className="text-[10px] text-zinc-400 font-medium mt-0.5 font-mono">
                   {getSchedulesForDay(day.id).length} items
                 </div>
               </div>
@@ -238,7 +238,7 @@ export const WeeklyTimetableGrid: React.FC<WeeklyTimetableGridProps> = ({
               {timeSlots.map((slot) => (
                 <div
                   key={slot.index}
-                  className="h-full border-b border-zinc-100 dark:border-zinc-800/50 px-1.5 text-right text-[10px] font-medium text-zinc-500 dark:text-zinc-400 flex items-center justify-end leading-none"
+                  className="h-full border-b border-zinc-100 dark:border-zinc-800/50 px-1.5 text-right text-[9px] font-medium text-zinc-500 dark:text-zinc-400 flex items-center justify-end leading-none font-mono"
                 >
                   {slot.label}
                 </div>
@@ -299,7 +299,63 @@ export const WeeklyTimetableGrid: React.FC<WeeklyTimetableGridProps> = ({
                     {daySchedules.map((item) => {
                       const pos = calculateCardPosition(item);
                       const isConflict = conflictingIds.has(item.id);
-                      const categoryObj = CATEGORIES[item.category] || CATEGORIES.other;
+
+                      const cardColor = item.color || '#3b82f6';
+                      const bgOpacity = item.styleOpacity !== undefined ? item.styleOpacity : 0.85;
+
+                      const hexToRgba = (hex: string, opacity: number) => {
+                        const r = parseInt(hex.slice(1, 3), 16);
+                        const g = parseInt(hex.slice(3, 5), 16);
+                        const b = parseInt(hex.slice(5, 7), 16);
+                        return `rgba(${r}, ${g}, ${b}, ${opacity})`;
+                      };
+
+                      const getContrastTextColor = (hexColor: string) => {
+                        const r = parseInt(hexColor.slice(1, 3), 16);
+                        const g = parseInt(hexColor.slice(3, 5), 16);
+                        const b = parseInt(hexColor.slice(5, 7), 16);
+                        const yiq = ((r * 299) + (g * 587) + (b * 114)) / 1000;
+                        return yiq >= 150 ? '#09090b' : '#ffffff';
+                      };
+
+                      const backgroundColor = hexToRgba(cardColor, bgOpacity);
+                      const textColor = getContrastTextColor(cardColor);
+                      const borderType = item.styleBorderType || 'left';
+                      const borderRadius = item.styleBorderRadius || 'lg';
+
+                      const radiusClass =
+                        borderRadius === 'none'
+                          ? 'rounded-none'
+                          : borderRadius === 'sm'
+                          ? 'rounded-sm'
+                          : borderRadius === 'md'
+                          ? 'rounded-md'
+                          : 'rounded-xl';
+
+                      let cardStyle: React.CSSProperties = {
+                        top: pos.top,
+                        height: pos.height,
+                        backgroundColor,
+                        color: textColor,
+                      };
+
+                      const outlineColor = isConflict ? '#f43f5e' : 'rgba(156, 163, 175, 0.2)';
+
+                      if (borderType === 'left') {
+                        cardStyle.borderLeftWidth = '3px';
+                        cardStyle.borderLeftColor = cardColor;
+                        cardStyle.borderTopColor = outlineColor;
+                        cardStyle.borderRightColor = outlineColor;
+                        cardStyle.borderBottomColor = outlineColor;
+                      } else if (borderType === 'full') {
+                        cardStyle.borderWidth = '1px';
+                        cardStyle.borderTopColor = isConflict ? '#f43f5e' : cardColor;
+                        cardStyle.borderRightColor = isConflict ? '#f43f5e' : cardColor;
+                        cardStyle.borderBottomColor = isConflict ? '#f43f5e' : cardColor;
+                        cardStyle.borderLeftColor = isConflict ? '#f43f5e' : cardColor;
+                      } else {
+                        cardStyle.borderWidth = '0px';
+                      }
 
                       return (
                         <div
@@ -308,23 +364,14 @@ export const WeeklyTimetableGrid: React.FC<WeeklyTimetableGridProps> = ({
                             e.stopPropagation();
                             onEditSchedule(item);
                           }}
-                          style={{
-                            top: pos.top,
-                            height: pos.height,
-                            borderLeftColor: categoryObj.color,
-                            backgroundColor: categoryObj.bgLight,
-                            borderColor: isConflict ? '#f43f5e' : categoryObj.borderColor,
-                          }}
-                          className={`absolute left-[3px] right-[3px] rounded-r-lg rounded-l-[4px] p-2 border-y border-r border-l-[3px] text-xs shadow-sm hover:shadow-md transition-all hover:scale-[1.01] hover:z-30 cursor-pointer overflow-hidden flex flex-col justify-between pointer-events-auto ${
+                          style={cardStyle}
+                          className={`absolute left-[3px] right-[3px] p-2 border text-xs shadow-sm hover:shadow-md transition-all hover:scale-[1.01] hover:z-30 cursor-pointer overflow-hidden flex flex-col justify-between pointer-events-auto ${radiusClass} ${
                             isConflict ? 'ring-2 ring-rose-500 animate-pulse' : ''
                           }`}
                         >
                           <div>
                             <div className="flex items-start justify-between gap-1">
-                              <h4
-                                className="font-bold truncate text-zinc-900 dark:text-zinc-100 leading-snug tracking-tight"
-                                style={{ color: categoryObj.textColor }}
-                              >
+                              <h4 className="font-bold truncate leading-snug tracking-tight">
                                 {item.title}
                               </h4>
                               {isConflict && (
@@ -332,18 +379,18 @@ export const WeeklyTimetableGrid: React.FC<WeeklyTimetableGridProps> = ({
                               )}
                             </div>
 
-                            <div className="text-[10px] font-bold text-zinc-500 dark:text-zinc-400 mt-0.5 leading-none">
+                            <div className="text-[10px] font-bold opacity-80 mt-0.5 leading-none">
                               {formatTime12h(item.startTime)} - {formatTime12h(item.endTime)}
                             </div>
 
                             {item.description && (
-                              <p className="text-[10px] text-zinc-500 line-clamp-1 mt-0.5">
+                              <p className="text-[10px] opacity-75 line-clamp-1 mt-0.5">
                                 {item.description}
                               </p>
                             )}
                           </div>
 
-                          <div className="text-[9px] font-bold text-zinc-400 uppercase tracking-wider">
+                          <div className="text-[9px] font-bold opacity-75 uppercase tracking-wider">
                             {getDurationString(item.startTime, item.endTime)}
                           </div>
                         </div>
@@ -379,14 +426,14 @@ export const WeeklyTimetableGrid: React.FC<WeeklyTimetableGridProps> = ({
 
               <div>
                 <span className="text-[10px] font-bold uppercase tracking-wider text-zinc-400 block">Time Range</span>
-                <span className="text-sm font-extrabold text-zinc-800 dark:text-zinc-200 mt-1 block">
+                <span className="text-sm font-extrabold text-zinc-800 dark:text-zinc-200 mt-1 block font-mono">
                   {selectionInfo.startTime} – {selectionInfo.endTime}
                 </span>
               </div>
 
               <div>
                 <span className="text-[10px] font-bold uppercase tracking-wider text-zinc-400 block">Calculated Duration</span>
-                <span className="text-xs font-bold px-2.5 py-1 rounded-lg bg-blue-50 dark:bg-blue-950/40 text-blue-700 dark:text-blue-300 border border-blue-100 dark:border-blue-900/40 inline-block mt-1">
+                <span className="text-xs font-bold px-2.5 py-1 rounded-lg bg-blue-50 dark:bg-blue-950/40 text-blue-700 dark:text-blue-300 border border-blue-100 dark:border-blue-900/40 inline-block mt-1 font-mono">
                   {selectionInfo.duration}
                 </span>
               </div>
