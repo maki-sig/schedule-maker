@@ -1,0 +1,52 @@
+export type CategoryId = 'work' | 'study' | 'fitness' | 'personal' | 'meeting' | 'other';
+
+export interface CategoryOption {
+  id: CategoryId;
+  name: string;
+  color: string;
+  borderColor: string;
+  textColor: string;
+  bgLight: string;
+}
+
+export interface GridConfig {
+  startTime: string; // e.g. "08:00"
+  endTime: string;   // e.g. "18:00"
+  intervalMinutes: 30 | 60; // 30 mins or 1 hour
+  selectedDays: number[]; // e.g. [1, 2, 3, 4, 5] for Mon-Fri or [0..6] for full week
+  isConfigured: boolean;
+}
+
+export interface ScheduleItem {
+  id: string;
+  title: string;
+  description?: string;
+  dayOfWeek: number; // 0 = Sun, 1 = Mon, ..., 6 = Sat
+  startTime: string; // "HH:mm"
+  endTime: string;   // "HH:mm"
+  category: CategoryId;
+  color: string;
+  createdAt: number;
+}
+
+export interface TimeSlot {
+  index: number;
+  timeStr: string;   // "08:30"
+  label: string;     // "08:30 AM"
+  minutes: number;   // 510
+}
+
+export interface SelectionState {
+  dayId: number | null;
+  startSlotIndex: number | null;
+  endSlotIndex: number | null;
+  isDragging: boolean;
+}
+
+export interface ActionToast {
+  id: string;
+  message: string;
+  actionLabel?: string;
+  onAction?: () => void;
+  type: 'info' | 'success' | 'warning' | 'error';
+}
