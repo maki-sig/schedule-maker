@@ -36,6 +36,8 @@ export const ScheduleModal: React.FC<ScheduleModalProps> = ({
   const [styleBorderType, setStyleBorderType] = useState<'left' | 'full' | 'none'>('left');
   const [styleBorderRadius, setStyleBorderRadius] = useState<'none' | 'sm' | 'md' | 'lg'>('lg');
   const [styleOpacity, setStyleOpacity] = useState<number>(100);
+  const [styleFontFamily, setStyleFontFamily] = useState<string>('inter');
+  const [styleFontSize, setStyleFontSize] = useState<'xs' | 'sm' | 'base'>('xs');
 
   useEffect(() => {
     if (initialData) {
@@ -49,6 +51,8 @@ export const ScheduleModal: React.FC<ScheduleModalProps> = ({
       setStyleBorderType(initialData.styleBorderType || 'left');
       setStyleBorderRadius(initialData.styleBorderRadius || 'lg');
       setStyleOpacity(initialData.styleOpacity !== undefined ? initialData.styleOpacity * 100 : 100);
+      setStyleFontFamily(initialData.styleFontFamily || 'inter');
+      setStyleFontSize(initialData.styleFontSize || 'xs');
     } else if (prefilledTimeframe) {
       setTitle('');
       setDescription('');
@@ -60,6 +64,8 @@ export const ScheduleModal: React.FC<ScheduleModalProps> = ({
       setStyleBorderType('left');
       setStyleBorderRadius('lg');
       setStyleOpacity(100);
+      setStyleFontFamily('inter');
+      setStyleFontSize('xs');
     } else {
       setTitle('');
       setDescription('');
@@ -71,6 +77,8 @@ export const ScheduleModal: React.FC<ScheduleModalProps> = ({
       setStyleBorderType('left');
       setStyleBorderRadius('lg');
       setStyleOpacity(100);
+      setStyleFontFamily('inter');
+      setStyleFontSize('xs');
     }
     setActiveTab('details');
     setErrorMsg(null);
@@ -122,6 +130,8 @@ export const ScheduleModal: React.FC<ScheduleModalProps> = ({
       styleBorderType,
       styleBorderRadius,
       styleOpacity: styleOpacity / 100,
+      styleFontFamily,
+      styleFontSize,
     };
 
     onSave(payload as any);
@@ -148,90 +158,90 @@ export const ScheduleModal: React.FC<ScheduleModalProps> = ({
 
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/60 backdrop-blur-sm animate-in fade-in duration-200">
-      <div className="w-full max-w-md bg-white dark:bg-zinc-900 rounded-2xl border border-zinc-200 dark:border-zinc-800 shadow-2xl overflow-hidden flex flex-col max-h-[90vh]">
+      <div className="w-full max-w-sm bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 shadow-2xl overflow-hidden flex flex-col max-h-[90vh]">
         {/* Header */}
-        <div className="px-6 py-5 border-b border-zinc-100 dark:border-zinc-800/80 flex items-center justify-between bg-zinc-50/50 dark:bg-zinc-900/50">
-          <div className="flex items-center gap-3">
-            <div className="p-2 rounded-lg bg-blue-50 dark:bg-blue-950/50 text-blue-600 dark:text-blue-400">
-              <Calendar className="w-5 h-5" />
+        <div className="px-4 py-3.5 border-b border-zinc-100 dark:border-zinc-800/80 flex items-center justify-between bg-zinc-50/50 dark:bg-zinc-900/50">
+          <div className="flex items-center gap-2.5">
+            <div className="p-1.5 bg-blue-50 dark:bg-blue-950/50 text-blue-600 dark:text-blue-400">
+              <Calendar className="w-4 h-4" />
             </div>
             <div>
-              <h2 className="text-lg font-bold text-zinc-900 dark:text-zinc-100">
+              <h2 className="text-sm font-bold text-zinc-900 dark:text-zinc-100 leading-none">
                 {initialData ? 'Edit Schedule Item' : 'New Timetable Entry'}
               </h2>
               {prefilledTimeframe && !initialData && (
-                <p className="text-xs text-blue-650 dark:text-blue-400 font-semibold mt-0.5">
-                  Highlighted: {selectedDaysLabels} ({startTime} – {endTime})
+                <p className="text-[10px] text-blue-650 dark:text-blue-400 font-semibold mt-0.5">
+                  {selectedDaysLabels} · {startTime} – {endTime}
                 </p>
               )}
             </div>
           </div>
           <button
             onClick={onClose}
-            className="p-1.5 text-zinc-400 hover:text-zinc-650 dark:hover:text-zinc-200 rounded-lg hover:bg-zinc-100 dark:hover:bg-zinc-800 transition-colors cursor-pointer"
+            className="p-1 text-zinc-400 hover:text-zinc-650 dark:hover:text-zinc-200 hover:bg-zinc-100 dark:hover:bg-zinc-800 transition-colors cursor-pointer"
           >
-            <X className="w-5 h-5" />
+            <X className="w-4 h-4" />
           </button>
         </div>
 
         {/* Tab Navigation */}
-        <div className="px-6 border-b border-zinc-100 dark:border-zinc-800 flex gap-4 bg-zinc-50/20 dark:bg-zinc-900/20">
+        <div className="px-4 border-b border-zinc-100 dark:border-zinc-800 flex gap-3 bg-zinc-50/20 dark:bg-zinc-900/20">
           <button
             type="button"
             onClick={() => setActiveTab('details')}
-            className={`py-3 text-xs font-bold border-b-2 transition-all cursor-pointer flex items-center gap-1.5 ${
+            className={`py-2 text-[11px] font-bold border-b-2 transition-all cursor-pointer flex items-center gap-1 ${
               activeTab === 'details'
-                ? 'border-blue-600 text-blue-600 dark:text-blue-400 font-black'
+                ? 'border-blue-600 text-blue-600 dark:text-blue-400'
                 : 'border-transparent text-zinc-500 hover:text-zinc-700 dark:hover:text-zinc-300'
             }`}
           >
-            <FileText className="w-3.5 h-3.5" />
+            <FileText className="w-3 h-3" />
             Details
           </button>
           <button
             type="button"
             onClick={() => setActiveTab('style')}
-            className={`py-3 text-xs font-bold border-b-2 transition-all cursor-pointer flex items-center gap-1.5 ${
+            className={`py-2 text-[11px] font-bold border-b-2 transition-all cursor-pointer flex items-center gap-1 ${
               activeTab === 'style'
-                ? 'border-blue-600 text-blue-600 dark:text-blue-400 font-black'
+                ? 'border-blue-600 text-blue-600 dark:text-blue-400'
                 : 'border-transparent text-zinc-500 hover:text-zinc-700 dark:hover:text-zinc-300'
             }`}
           >
-            <Paintbrush className="w-3.5 h-3.5" />
-            Style Layout
+            <Paintbrush className="w-3 h-3" />
+            Style
           </button>
         </div>
 
         {/* Scrollable Form Body */}
-        <form onSubmit={handleFormSubmit} className="p-6 overflow-y-auto flex-1 flex flex-col min-h-0">
+        <form onSubmit={handleFormSubmit} className="p-4 overflow-y-auto flex-1 flex flex-col min-h-0">
           {errorMsg && (
-            <div className="flex items-center gap-2.5 p-3.5 bg-rose-50 dark:bg-rose-950/40 border border-rose-200 dark:border-rose-800 text-rose-700 dark:text-rose-300 rounded-xl text-sm font-semibold mb-4">
-              <AlertCircle className="w-4 h-4 shrink-0" />
+            <div className="flex items-center gap-2 p-2.5 bg-rose-50 dark:bg-rose-950/40 border border-rose-200 dark:border-rose-800 text-rose-700 dark:text-rose-300 text-xs font-semibold mb-3">
+              <AlertCircle className="w-3.5 h-3.5 shrink-0" />
               <span>{errorMsg}</span>
             </div>
           )}
 
           {activeTab === 'details' ? (
-            <div className="space-y-5 flex-1">
+            <div className="space-y-3.5 flex-1">
               {/* Schedule Name */}
               <div>
-                <label className="block text-xs font-bold uppercase tracking-wider text-zinc-500 dark:text-zinc-400 mb-1.5">
+                <label className="block text-[11px] font-bold uppercase tracking-wider text-zinc-500 dark:text-zinc-400 mb-1">
                   Event Title <span className="text-rose-500">*</span>
                 </label>
                 <input
                   type="text"
                   required
                   autoFocus
-                  placeholder="e.g. CS101 Lecture, Gym Workout, Weekly Sync"
+                  placeholder="e.g. CS101 Lecture, Gym Workout"
                   value={title}
                   onChange={(e) => setTitle(e.target.value)}
-                  className="w-full px-4 py-2.5 rounded-xl bg-zinc-50 dark:bg-zinc-800/40 border border-zinc-200 dark:border-zinc-700 text-zinc-900 dark:text-zinc-100 placeholder-zinc-400 focus:outline-none focus:ring-2 focus:ring-blue-500/80 focus:border-transparent transition-all text-sm font-medium"
+                  className="w-full px-3 py-2 bg-zinc-50 dark:bg-zinc-800/40 border border-zinc-200 dark:border-zinc-700 text-zinc-900 dark:text-zinc-100 placeholder-zinc-400 focus:outline-none focus:ring-2 focus:ring-blue-500/80 focus:border-transparent transition-all text-xs font-medium"
                 />
               </div>
 
               {/* Day Selection */}
               <div>
-                <label className="block text-xs font-bold uppercase tracking-wider text-zinc-500 dark:text-zinc-400 mb-2">
+                <label className="block text-[11px] font-bold uppercase tracking-wider text-zinc-500 dark:text-zinc-400 mb-1">
                   Days of Week
                 </label>
                 <div className="flex gap-1">
@@ -242,10 +252,10 @@ export const ScheduleModal: React.FC<ScheduleModalProps> = ({
                         key={day.id}
                         type="button"
                         onClick={() => toggleDay(day.id)}
-                        className={`flex-1 py-2 text-xs font-bold rounded-lg border transition-all cursor-pointer ${
+                        className={`flex-1 py-1.5 text-[10px] font-bold border transition-all cursor-pointer ${
                           isSelected
                             ? 'bg-blue-600 border-blue-600 text-white shadow-sm'
-                            : 'bg-zinc-50 dark:bg-zinc-800/40 border-zinc-200 dark:border-zinc-700 text-zinc-500 dark:text-zinc-400 hover:bg-zinc-100 dark:hover:bg-zinc-800'
+                            : 'bg-zinc-50 dark:bg-zinc-800/80 border-zinc-200 dark:border-zinc-700 text-zinc-500 dark:text-zinc-400 hover:border-zinc-300'
                         }`}
                       >
                         {day.short}
@@ -256,67 +266,65 @@ export const ScheduleModal: React.FC<ScheduleModalProps> = ({
               </div>
 
               {/* Timeframe Selection */}
-              <div className="p-4 rounded-xl bg-zinc-50 dark:bg-zinc-800/20 border border-zinc-200 dark:border-zinc-700/60 space-y-3">
-                <div className="flex items-center justify-between">
-                  <span className="text-xs font-bold uppercase tracking-wider text-zinc-500 dark:text-zinc-400 flex items-center gap-1.5">
-                    <Clock className="w-3.5 h-3.5 text-blue-500" /> Timeframe
-                  </span>
-                  <span className="text-[10px] font-bold px-2 py-0.5 rounded-md bg-blue-100 dark:bg-blue-900/50 text-blue-700 dark:text-blue-300">
-                    {durationStr}
-                  </span>
+              <div className="grid grid-cols-2 gap-3">
+                <div>
+                  <label className="block text-[11px] font-bold uppercase tracking-wider text-zinc-500 dark:text-zinc-400 mb-1 flex items-center gap-1">
+                    <Clock className="w-3 h-3 text-blue-500" /> Start Time
+                  </label>
+                  <input
+                    type="time"
+                    required
+                    value={startTime}
+                    onChange={(e) => setStartTime(e.target.value)}
+                    className="w-full px-3 py-2 bg-zinc-50 dark:bg-zinc-800/40 border border-zinc-200 dark:border-zinc-700 text-zinc-900 dark:text-zinc-100 text-xs font-semibold focus:ring-2 focus:ring-blue-500 focus:outline-none"
+                  />
                 </div>
-
-                <div className="grid grid-cols-2 gap-4">
-                  <div>
-                    <label className="block text-[11px] font-medium text-zinc-400 mb-1">
-                      Start Time
-                    </label>
-                    <input
-                      type="time"
-                      required
-                      value={startTime}
-                      onChange={(e) => setStartTime(e.target.value)}
-                      className="w-full px-3 py-2 rounded-lg bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-700 text-zinc-900 dark:text-zinc-100 text-xs font-semibold focus:ring-2 focus:ring-blue-500 focus:outline-none"
-                    />
-                  </div>
-
-                  <div>
-                    <label className="block text-[11px] font-medium text-zinc-400 mb-1">
-                      End Time
-                    </label>
-                    <input
-                      type="time"
-                      required
-                      value={endTime}
-                      onChange={(e) => setEndTime(e.target.value)}
-                      className="w-full px-3 py-2 rounded-lg bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-700 text-zinc-900 dark:text-zinc-100 text-xs font-semibold focus:ring-2 focus:ring-blue-500 focus:outline-none"
-                    />
-                  </div>
+                <div>
+                  <label className="block text-[11px] font-bold uppercase tracking-wider text-zinc-500 dark:text-zinc-400 mb-1 flex items-center gap-1">
+                    <Clock className="w-3 h-3 text-indigo-500" /> End Time
+                  </label>
+                  <input
+                    type="time"
+                    required
+                    value={endTime}
+                    onChange={(e) => setEndTime(e.target.value)}
+                    className="w-full px-3 py-2 bg-zinc-50 dark:bg-zinc-800/40 border border-zinc-200 dark:border-zinc-700 text-zinc-900 dark:text-zinc-100 text-xs font-semibold focus:ring-2 focus:ring-blue-500 focus:outline-none"
+                  />
                 </div>
               </div>
 
+              {/* Duration badge */}
+              {durationStr && (
+                <div className="text-center">
+                  <span className="text-[10px] font-bold px-2.5 py-1 bg-blue-50 dark:bg-blue-950/40 text-blue-700 dark:text-blue-300 border border-blue-100 dark:border-blue-900/40 inline-block font-mono">
+                    {durationStr}
+                  </span>
+                </div>
+              )}
+
               {/* Description / Notes */}
               <div>
-                <label className="block text-xs font-bold uppercase tracking-wider text-zinc-500 dark:text-zinc-400 mb-1.5">
-                  Description / Notes (Optional)
+                <label className="block text-[11px] font-bold uppercase tracking-wider text-zinc-500 dark:text-zinc-400 mb-1">
+                  Notes (Optional)
                 </label>
                 <textarea
-                  rows={3}
+                  rows={2}
                   placeholder="Add details, locations, links..."
                   value={description}
                   onChange={(e) => setDescription(e.target.value)}
-                  className="w-full px-4 py-2.5 rounded-xl bg-zinc-50 dark:bg-zinc-800/40 border border-zinc-200 dark:border-zinc-700 text-zinc-900 dark:text-zinc-100 text-xs placeholder-zinc-400 focus:ring-2 focus:ring-blue-500 focus:outline-none font-medium resize-none"
+                  className="w-full px-3 py-2 bg-zinc-50 dark:bg-zinc-800/40 border border-zinc-200 dark:border-zinc-700 text-zinc-900 dark:text-zinc-100 text-xs placeholder-zinc-400 focus:ring-2 focus:ring-blue-500 focus:outline-none font-medium resize-none"
                 />
               </div>
             </div>
           ) : (
-            <div className="space-y-4 flex-1">
+            <div className="space-y-3 flex-1">
               {/* Live Preview Card */}
-              <div className="p-3.5 bg-zinc-50 dark:bg-zinc-800/30 rounded-xl border border-zinc-200/60 dark:border-zinc-700/60 flex flex-col items-center">
-                <span className="text-[10px] font-bold uppercase tracking-wider text-zinc-400 mb-2">Visual Card Preview</span>
+              <div className="p-2.5 bg-zinc-50 dark:bg-zinc-800/30 border border-zinc-200/60 dark:border-zinc-700/60 flex flex-col items-center">
+                <span className="text-[9px] font-bold uppercase tracking-wider text-zinc-400 mb-1.5">Card Preview</span>
                 <div
                   style={{
                     borderLeftColor: customColor,
+                    backgroundColor: customColor + (styleOpacity < 100 ? Math.round(styleOpacity * 2.55).toString(16).padStart(2, '0') : ''),
                     borderTopColor: styleBorderType === 'full' ? customColor : 'rgba(228, 228, 231, 0.5)',
                     borderRightColor: styleBorderType === 'full' ? customColor : 'rgba(228, 228, 231, 0.5)',
                     borderBottomColor: styleBorderType === 'full' ? customColor : 'rgba(228, 228, 231, 0.5)',
@@ -324,6 +332,8 @@ export const ScheduleModal: React.FC<ScheduleModalProps> = ({
                     borderRadius: styleBorderRadius === 'none' ? '0' : styleBorderRadius === 'sm' ? '4px' : styleBorderRadius === 'md' ? '8px' : '12px',
                     borderLeftWidth: styleBorderType === 'left' ? '3px' : '1px',
                     borderWidth: styleBorderType === 'none' ? '0' : styleBorderType === 'left' ? '1px border-y border-r' : '1px',
+                    fontFamily: styleFontFamily === 'mono' ? 'ui-monospace, SFMono-Regular, Menlo, monospace' : styleFontFamily === 'serif' ? 'ui-serif, Georgia, Cambria, serif' : 'Inter, ui-sans-serif, system-ui, sans-serif',
+                    fontSize: styleFontSize === 'base' ? '13px' : styleFontSize === 'sm' ? '11px' : '9px',
                     color: (() => {
                       const hex = customColor.replace('#', '');
                       const r = parseInt(hex.slice(0, 2), 16) || 0;
@@ -333,13 +343,13 @@ export const ScheduleModal: React.FC<ScheduleModalProps> = ({
                       return yiq >= 150 ? '#09090b' : '#ffffff';
                     })()
                   }}
-                  className="w-full max-w-[220px] p-2 text-xs shadow-sm flex flex-col justify-between"
+                  className="w-full max-w-[200px] p-2 shadow-sm flex flex-col justify-between"
                 >
                   <div>
-                    <h4 className="font-bold truncate leading-snug tracking-tight">
+                    <h4 className="font-bold break-words whitespace-normal leading-snug tracking-tight">
                       {title || 'Sample Event'}
                     </h4>
-                    <div className="text-[9px] font-bold opacity-80 mt-0.5 leading-none">
+                    <div className="font-bold opacity-80 mt-0.5 leading-none">
                       {startTime} - {endTime}
                     </div>
                   </div>
@@ -348,32 +358,32 @@ export const ScheduleModal: React.FC<ScheduleModalProps> = ({
 
               {/* Event Color Picker */}
               <div>
-                <label className="block text-xs font-bold uppercase tracking-wider text-zinc-500 dark:text-zinc-400 mb-2">
-                  Event Color Theme
+                <label className="block text-[11px] font-bold uppercase tracking-wider text-zinc-500 dark:text-zinc-400 mb-1.5">
+                  Color
                 </label>
-                <div className="flex flex-wrap items-center gap-2">
+                <div className="flex flex-wrap items-center gap-1.5">
                   {presetColors.map((colorVal) => (
                     <button
                       key={colorVal}
                       type="button"
                       onClick={() => setCustomColor(colorVal)}
                       style={{ backgroundColor: colorVal }}
-                      className={`w-6 h-6 rounded-full border transition-all cursor-pointer flex items-center justify-center hover:scale-110 ${
+                      className={`w-5 h-5 rounded-full border transition-all cursor-pointer flex items-center justify-center hover:scale-110 ${
                         customColor === colorVal
                           ? 'border-zinc-900 dark:border-white ring-2 ring-blue-500/30'
                           : 'border-transparent'
                       }`}
                     >
-                      {customColor === colorVal && <Check className="w-3.5 h-3.5 text-white" />}
+                      {customColor === colorVal && <Check className="w-3 h-3 text-white" />}
                     </button>
                   ))}
-                  <div className="flex items-center gap-1.5 ml-auto border border-zinc-200 dark:border-zinc-700/80 px-2 py-1 rounded-xl bg-zinc-50 dark:bg-zinc-800/40">
-                    <span className="text-[10px] text-zinc-500 font-semibold uppercase font-mono">HEX</span>
+                  <div className="flex items-center gap-1 ml-auto border border-zinc-200 dark:border-zinc-700/80 px-1.5 py-0.5 bg-zinc-50 dark:bg-zinc-800/40">
+                    <span className="text-[9px] text-zinc-500 font-semibold uppercase font-mono">HEX</span>
                     <input
                       type="color"
                       value={customColor}
                       onChange={(e) => setCustomColor(e.target.value)}
-                      className="w-5 h-5 border-0 p-0 rounded-md cursor-pointer overflow-hidden bg-transparent"
+                      className="w-4 h-4 border-0 p-0 cursor-pointer overflow-hidden bg-transparent"
                     />
                   </div>
                 </div>
@@ -381,22 +391,22 @@ export const ScheduleModal: React.FC<ScheduleModalProps> = ({
 
               {/* Borders Selector */}
               <div>
-                <label className="block text-xs font-bold uppercase tracking-wider text-zinc-500 dark:text-zinc-400 mb-2">
-                  Border Design
+                <label className="block text-[11px] font-bold uppercase tracking-wider text-zinc-500 dark:text-zinc-400 mb-1.5">
+                  Border
                 </label>
-                <div className="flex gap-1.5">
+                <div className="flex gap-1">
                   {(['left', 'full', 'none'] as const).map((bType) => (
                     <button
                       key={bType}
                       type="button"
                       onClick={() => setStyleBorderType(bType)}
-                      className={`flex-1 py-1.5 text-xs font-bold rounded-lg border transition-all cursor-pointer ${
+                      className={`flex-1 py-1.5 text-[10px] font-bold border transition-all cursor-pointer ${
                         styleBorderType === bType
                           ? 'bg-blue-600 border-blue-600 text-white'
                           : 'bg-zinc-50 dark:bg-zinc-800/40 border-zinc-200 dark:border-zinc-700 text-zinc-500 hover:bg-zinc-100 dark:hover:bg-zinc-800'
                       }`}
                     >
-                      {bType === 'left' ? 'Left Accent' : bType === 'full' ? 'Outline' : 'No Borders'}
+                      {bType === 'left' ? 'Left' : bType === 'full' ? 'Outline' : 'None'}
                     </button>
                   ))}
                 </div>
@@ -404,16 +414,16 @@ export const ScheduleModal: React.FC<ScheduleModalProps> = ({
 
               {/* Border Radius (Rounding) */}
               <div>
-                <label className="block text-xs font-bold uppercase tracking-wider text-zinc-500 dark:text-zinc-400 mb-2">
-                  Corner Radius
+                <label className="block text-[11px] font-bold uppercase tracking-wider text-zinc-500 dark:text-zinc-400 mb-1.5">
+                  Corners
                 </label>
-                <div className="flex gap-1.5">
+                <div className="flex gap-1">
                   {(['none', 'sm', 'md', 'lg'] as const).map((radiusVal) => (
                     <button
                       key={radiusVal}
                       type="button"
                       onClick={() => setStyleBorderRadius(radiusVal)}
-                      className={`flex-1 py-1.5 text-xs font-bold rounded-lg border transition-all cursor-pointer ${
+                      className={`flex-1 py-1.5 text-[10px] font-bold border transition-all cursor-pointer ${
                         styleBorderRadius === radiusVal
                           ? 'bg-blue-600 border-blue-600 text-white'
                           : 'bg-zinc-50 dark:bg-zinc-800/40 border-zinc-200 dark:border-zinc-700 text-zinc-500 hover:bg-zinc-100 dark:hover:bg-zinc-800'
@@ -428,10 +438,10 @@ export const ScheduleModal: React.FC<ScheduleModalProps> = ({
               {/* Opacity Range Slider */}
               <div>
                 <div className="flex justify-between items-center mb-1">
-                  <label className="block text-xs font-bold uppercase tracking-wider text-zinc-500 dark:text-zinc-400">
-                    Card Background Opacity
+                  <label className="block text-[11px] font-bold uppercase tracking-wider text-zinc-500 dark:text-zinc-400">
+                    Opacity
                   </label>
-                  <span className="text-xs font-bold text-blue-600 dark:text-blue-400 font-mono">
+                  <span className="text-[11px] font-bold text-blue-600 dark:text-blue-400 font-mono">
                     {styleOpacity}%
                   </span>
                 </div>
@@ -445,11 +455,74 @@ export const ScheduleModal: React.FC<ScheduleModalProps> = ({
                   className="w-full h-1.5 bg-zinc-200 dark:bg-zinc-850 rounded-lg appearance-none cursor-pointer accent-blue-600"
                 />
               </div>
+
+              {/* Font Family */}
+              <div>
+                <label className="block text-[11px] font-bold uppercase tracking-wider text-zinc-500 dark:text-zinc-400 mb-1.5">
+                  Font Family
+                </label>
+                <div className="flex gap-1">
+                  {([
+                    { id: 'inter',  label: 'Sans',  preview: 'Aa' },
+                    { id: 'mono',   label: 'Mono',  preview: 'Aa' },
+                    { id: 'serif',  label: 'Serif', preview: 'Aa' },
+                  ] as const).map(({ id, label, preview }) => (
+                    <button
+                      key={id}
+                      type="button"
+                      onClick={() => setStyleFontFamily(id)}
+                      style={{
+                        fontFamily:
+                          id === 'mono'
+                            ? 'ui-monospace, SFMono-Regular, Menlo, monospace'
+                            : id === 'serif'
+                            ? 'ui-serif, Georgia, Cambria, serif'
+                            : 'Inter, ui-sans-serif, system-ui, sans-serif',
+                      }}
+                      className={`flex-1 py-1.5 flex flex-col items-center gap-0.5 text-[10px] font-bold border transition-all cursor-pointer ${
+                        styleFontFamily === id
+                          ? 'bg-blue-600 border-blue-600 text-white'
+                          : 'bg-zinc-50 dark:bg-zinc-800/40 border-zinc-200 dark:border-zinc-700 text-zinc-500 hover:bg-zinc-100 dark:hover:bg-zinc-800'
+                      }`}
+                    >
+                      <span className="text-xs leading-none">{preview}</span>
+                      <span className="text-[8px] uppercase tracking-widest opacity-80">{label}</span>
+                    </button>
+                  ))}
+                </div>
+              </div>
+
+              {/* Font Size */}
+              <div>
+                <label className="block text-[11px] font-bold uppercase tracking-wider text-zinc-500 dark:text-zinc-400 mb-1.5">
+                  Font Size
+                </label>
+                <div className="flex gap-1">
+                  {([
+                    { id: 'xs',   label: 'Small'  },
+                    { id: 'sm',   label: 'Medium' },
+                    { id: 'base', label: 'Large'  },
+                  ] as const).map(({ id, label }) => (
+                    <button
+                      key={id}
+                      type="button"
+                      onClick={() => setStyleFontSize(id)}
+                      className={`flex-1 py-1.5 text-[10px] font-bold border transition-all cursor-pointer ${
+                        styleFontSize === id
+                          ? 'bg-blue-600 border-blue-600 text-white'
+                          : 'bg-zinc-50 dark:bg-zinc-800/40 border-zinc-200 dark:border-zinc-700 text-zinc-500 hover:bg-zinc-100 dark:hover:bg-zinc-800'
+                      }`}
+                    >
+                      {label}
+                    </button>
+                  ))}
+                </div>
+              </div>
             </div>
           )}
 
           {/* Submit & Action Buttons */}
-          <div className="pt-4 border-t border-zinc-100 dark:border-zinc-800 flex items-center justify-between gap-3 mt-5">
+          <div className="pt-3 border-t border-zinc-100 dark:border-zinc-800 flex items-center justify-between gap-2 mt-4">
             {initialData && onDelete ? (
               <button
                 type="button"
@@ -457,23 +530,23 @@ export const ScheduleModal: React.FC<ScheduleModalProps> = ({
                   onDelete(initialData.id);
                   onClose();
                 }}
-                className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl text-xs font-bold text-rose-600 dark:text-rose-450 hover:bg-rose-50 dark:hover:bg-rose-950/40 transition-colors cursor-pointer"
+                className="inline-flex items-center gap-1 px-3 py-1.5 text-xs font-bold text-rose-600 dark:text-rose-450 hover:bg-rose-50 dark:hover:bg-rose-950/40 transition-colors cursor-pointer"
               >
-                <Trash2 className="w-3.5 h-3.5" /> Delete
+                <Trash2 className="w-3 h-3" /> Delete
               </button>
             ) : <div />}
 
-            <div className="flex items-center gap-2">
+            <div className="flex items-center gap-1.5">
               <button
                 type="button"
                 onClick={onClose}
-                className="px-4 py-2.5 rounded-xl text-xs font-bold text-zinc-500 hover:text-zinc-700 dark:text-zinc-400 dark:hover:text-zinc-200 hover:bg-zinc-50 dark:hover:bg-zinc-800 transition-colors cursor-pointer"
+                className="px-3 py-1.5 text-xs font-bold text-zinc-500 hover:text-zinc-700 dark:text-zinc-400 dark:hover:text-zinc-200 hover:bg-zinc-50 dark:hover:bg-zinc-800 transition-colors cursor-pointer"
               >
                 Cancel
               </button>
               <button
                 type="submit"
-                className="px-5 py-2.5 rounded-xl text-xs font-bold text-white bg-blue-600 hover:bg-blue-700 active:bg-blue-800 shadow-md shadow-blue-500/20 transition-all cursor-pointer"
+                className="px-4 py-1.5 text-xs font-bold text-white bg-blue-600 hover:bg-blue-700 active:bg-blue-800 shadow-md shadow-blue-500/20 transition-all cursor-pointer"
               >
                 {initialData ? 'Save Changes' : 'Create Entry'}
               </button>

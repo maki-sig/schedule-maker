@@ -30,6 +30,8 @@ export interface ScheduleItem {
   styleBorderType?: 'left' | 'full' | 'none';
   styleBorderRadius?: 'none' | 'sm' | 'md' | 'lg';
   styleOpacity?: number; // opacity level, e.g. 0.1 to 1.0
+  styleFontFamily?: string; // e.g. 'Inter', 'mono', 'serif'
+  styleFontSize?: 'xs' | 'sm' | 'base'; // text size preset
 }
 
 export interface TimeSlot {
