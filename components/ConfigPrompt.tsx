@@ -2,7 +2,7 @@
 
 import React, { useState } from 'react';
 import { GridConfig } from '@/lib/types';
-import { Clock, Sliders, Calendar, Sparkles, Check } from 'lucide-react';
+import { Clock, Sliders, Calendar, Sparkles, Check, Type, Palette, Ruler } from 'lucide-react';
 import { timeToMinutes, DAYS_OF_WEEK } from '@/utils/timeUtils';
 
 interface ConfigPromptProps {
@@ -24,6 +24,11 @@ export const ConfigPrompt: React.FC<ConfigPromptProps> = ({
       ? initialConfig.selectedDays
       : [1, 2, 3, 4, 5]
   );
+  const [tableWidthPx, setTableWidthPx] = useState<number>(initialConfig.tableWidthPx || 960);
+  const [tableHeightPx, setTableHeightPx] = useState<number>(initialConfig.tableHeightPx || 600);
+  const [tableBackgroundColor, setTableBackgroundColor] = useState<string>(initialConfig.tableBackgroundColor || '#ffffff');
+  const [tableFontFamily, setTableFontFamily] = useState<'inter' | 'mono' | 'serif'>(initialConfig.tableFontFamily || 'inter');
+  const [tableFontSize, setTableFontSize] = useState<'xs' | 'sm' | 'base'>(initialConfig.tableFontSize || 'sm');
   const [errorMsg, setErrorMsg] = useState<string | null>(null);
 
   const toggleDay = (dayId: number) => {
@@ -76,6 +81,11 @@ export const ConfigPrompt: React.FC<ConfigPromptProps> = ({
       intervalMinutes,
       selectedDays,
       isConfigured: true,
+      tableWidthPx: Math.min(1600, Math.max(480, tableWidthPx)),
+      tableHeightPx: Math.min(1200, Math.max(400, tableHeightPx)),
+      tableBackgroundColor,
+      tableFontFamily,
+      tableFontSize,
     });
   };
 
@@ -215,6 +225,76 @@ export const ConfigPrompt: React.FC<ConfigPromptProps> = ({
                 <span>1 Hour</span>
                 {intervalMinutes === 60 && <Check className="w-3.5 h-3.5 text-blue-600" />}
               </button>
+            </div>
+          </div>
+
+          <div className="space-y-3 pt-1">
+            <div>
+              <label className="block text-[11px] font-bold uppercase tracking-wider text-zinc-500 dark:text-zinc-400 mb-1 flex items-center gap-1">
+                <Ruler className="w-3.5 h-3.5 text-amber-500" /> Table Size (Fixed)
+              </label>
+              <div className="grid grid-cols-2 gap-2.5">
+                <div>
+                  <label className="block text-[10px] text-zinc-500 dark:text-zinc-400 mb-1">Width (px)</label>
+                  <input
+                    type="number"
+                    min={480}
+                    max={1600}
+                    value={tableWidthPx}
+                    onChange={(e) => setTableWidthPx(Number(e.target.value))}
+                    className="w-full px-3 py-2 bg-zinc-50 dark:bg-zinc-800/40 border border-zinc-200 dark:border-zinc-700 text-zinc-900 dark:text-zinc-100 font-semibold text-xs focus:ring-2 focus:ring-blue-500 focus:outline-none"
+                  />
+                </div>
+                <div>
+                  <label className="block text-[10px] text-zinc-500 dark:text-zinc-400 mb-1">Height (px)</label>
+                  <input
+                    type="number"
+                    min={400}
+                    max={1200}
+                    value={tableHeightPx}
+                    onChange={(e) => setTableHeightPx(Number(e.target.value))}
+                    className="w-full px-3 py-2 bg-zinc-50 dark:bg-zinc-800/40 border border-zinc-200 dark:border-zinc-700 text-zinc-900 dark:text-zinc-100 font-semibold text-xs focus:ring-2 focus:ring-blue-500 focus:outline-none"
+                  />
+                </div>
+              </div>
+            </div>
+
+            <div>
+              <label className="block text-[11px] font-bold uppercase tracking-wider text-zinc-500 dark:text-zinc-400 mb-1 flex items-center gap-1">
+                <Palette className="w-3.5 h-3.5 text-rose-500" /> Background Color
+              </label>
+              <input
+                type="color"
+                value={tableBackgroundColor}
+                onChange={(e) => setTableBackgroundColor(e.target.value)}
+                className="h-10 w-full cursor-pointer rounded border border-zinc-200 dark:border-zinc-700 bg-white dark:bg-zinc-800"
+              />
+            </div>
+
+            <div>
+              <label className="block text-[11px] font-bold uppercase tracking-wider text-zinc-500 dark:text-zinc-400 mb-1 flex items-center gap-1">
+                <Type className="w-3.5 h-3.5 text-violet-500" /> Table Font
+              </label>
+              <div className="grid grid-cols-2 gap-2.5">
+                <select
+                  value={tableFontFamily}
+                  onChange={(e) => setTableFontFamily(e.target.value as 'inter' | 'mono' | 'serif')}
+                  className="w-full px-3 py-2 bg-zinc-50 dark:bg-zinc-800/40 border border-zinc-200 dark:border-zinc-700 text-zinc-900 dark:text-zinc-100 font-semibold text-xs focus:ring-2 focus:ring-blue-500 focus:outline-none"
+                >
+                  <option value="inter">Inter</option>
+                  <option value="mono">Mono</option>
+                  <option value="serif">Serif</option>
+                </select>
+                <select
+                  value={tableFontSize}
+                  onChange={(e) => setTableFontSize(e.target.value as 'xs' | 'sm' | 'base')}
+                  className="w-full px-3 py-2 bg-zinc-50 dark:bg-zinc-800/40 border border-zinc-200 dark:border-zinc-700 text-zinc-900 dark:text-zinc-100 font-semibold text-xs focus:ring-2 focus:ring-blue-500 focus:outline-none"
+                >
+                  <option value="xs">Small</option>
+                  <option value="sm">Medium</option>
+                  <option value="base">Large</option>
+                </select>
+              </div>
             </div>
           </div>
 

@@ -192,6 +192,17 @@ export const WeeklyTimetableGrid: React.FC<WeeklyTimetableGridProps> = ({
   const gridHeightValue = timeSlots.length * slotHeight;
   const headerHeight = 48;
   const totalTableHeight = gridHeightValue + headerHeight;
+  const tableWidth = gridConfig.tableWidthPx || 960;
+  const tableHeight = gridConfig.tableHeightPx || 600;
+  const tableBackgroundColor = gridConfig.tableBackgroundColor || '#ffffff';
+  const tableFontFamily =
+    gridConfig.tableFontFamily === 'mono'
+      ? 'ui-monospace, SFMono-Regular, Menlo, monospace'
+      : gridConfig.tableFontFamily === 'serif'
+      ? 'ui-serif, Georgia, Cambria, serif'
+      : 'Inter, ui-sans-serif, system-ui, sans-serif';
+  const tableFontSize =
+    gridConfig.tableFontSize === 'base' ? '13px' : gridConfig.tableFontSize === 'xs' ? '11px' : '12px';
 
   const gridColumnsStyle = {
     display: 'grid',
@@ -211,10 +222,14 @@ export const WeeklyTimetableGrid: React.FC<WeeklyTimetableGridProps> = ({
         ref={gridRef}
         id="timetable-capture-area"
         style={{
-          height: `${totalTableHeight}px`,
+          width: `${tableWidth}px`,
+          height: `${Math.min(tableHeight, totalTableHeight + 24)}px`,
           maxHeight: 'calc(100vh - 170px)',
+          backgroundColor: tableBackgroundColor,
+          fontFamily: tableFontFamily,
+          fontSize: tableFontSize,
         }}
-        className="min-w-0 bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 shadow-xl overflow-hidden flex flex-col relative select-none w-[960px] max-w-full mx-auto self-center"
+        className="min-w-0 border border-zinc-200 dark:border-zinc-800 shadow-xl overflow-hidden flex flex-col relative select-none max-w-full mx-auto self-center"
       >
         {/* Header Row: Days of Week */}
         <div style={gridColumnsStyle} className="border-b border-zinc-200 dark:border-zinc-800 bg-zinc-50 dark:bg-zinc-900/90 sticky top-0 z-20">
@@ -402,12 +417,25 @@ export const WeeklyTimetableGrid: React.FC<WeeklyTimetableGridProps> = ({
                               )}
                             </div>
 
-                            <div className="text-[10px] font-bold opacity-80 mt-0.5 leading-none font-mono">
+                            <div
+                              className="opacity-80 mt-0.5 leading-none"
+                              style={{
+                                fontFamily: cardStyle.fontFamily,
+                                fontSize: cardStyle.fontSize === '13px' ? '10px' : cardStyle.fontSize === '11px' ? '9px' : '8px',
+                                fontWeight: 700,
+                              }}
+                            >
                               {formatTime12h(item.startTime)} - {formatTime12h(item.endTime)}
                             </div>
 
                             {item.description && (
-                              <p className="text-[10px] opacity-75 break-words whitespace-normal mt-0.5">
+                              <p
+                                className="opacity-75 break-words whitespace-normal mt-0.5"
+                                style={{
+                                  fontFamily: cardStyle.fontFamily,
+                                  fontSize: cardStyle.fontSize === '13px' ? '10px' : cardStyle.fontSize === '11px' ? '9px' : '8px',
+                                }}
+                              >
                                 {item.description}
                               </p>
                             )}
@@ -432,10 +460,7 @@ export const WeeklyTimetableGrid: React.FC<WeeklyTimetableGridProps> = ({
       <div className="w-full lg:w-72 bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 p-4 shadow-xl flex flex-col h-full lg:h-[calc(100vh-3.5rem)] min-h-[450px] justify-start select-none lg:fixed lg:right-0 lg:top-[3.5rem] lg:shadow-2xl">
         {selectionInfo ? (
           <>
-            <div className="flex items-center gap-2.5 pb-3 border-b border-zinc-100 dark:border-zinc-800">
-              <div className="p-1.5 bg-blue-50 dark:bg-blue-950 text-blue-600 dark:text-blue-400">
-                <Sparkles className="w-4 h-4" />
-              </div>
+            <div className="pb-3 border-b border-zinc-100 dark:border-zinc-800">
               <h3 className="text-sm font-bold text-zinc-900 dark:text-zinc-100">Selection Active</h3>
             </div>
 
@@ -480,30 +505,32 @@ export const WeeklyTimetableGrid: React.FC<WeeklyTimetableGridProps> = ({
           </>
         ) : (
           <>
-            <div className="flex items-center gap-2.5 pb-3 border-b border-zinc-100 dark:border-zinc-800">
-              <div className="p-1.5 bg-zinc-50 dark:bg-zinc-850 text-zinc-400">
-                <MousePointer2 className="w-4 h-4" />
-              </div>
+            <div className="pb-3 border-b border-zinc-100 dark:border-zinc-800">
               <h3 className="text-sm font-bold text-zinc-900 dark:text-zinc-100">Selection Panel</h3>
             </div>
 
             <div className="flex flex-col items-center justify-center text-center p-3 flex-1">
-              <div className="w-12 h-12 bg-blue-50 dark:bg-blue-950/40 text-blue-500 dark:text-blue-400 flex items-center justify-center mb-3 animate-pulse">
-                <MousePointer2 className="w-5 h-5" />
-              </div>
               <h4 className="text-xs font-bold text-zinc-800 dark:text-zinc-200">No Selection</h4>
               <p className="text-[10px] text-zinc-500 dark:text-zinc-400 mt-1 max-w-[180px] leading-relaxed">
                 Click and drag vertically on the timetable grid to highlight boxes and schedule an event.
               </p>
             </div>
 
-            <div className="mt-2 pt-3 border-t border-zinc-100 dark:border-zinc-800">
-              <div className="bg-zinc-50 dark:bg-zinc-850 p-3 border border-zinc-200/50 dark:border-zinc-800/50 text-center">
-                <span className="text-[9px] font-bold text-zinc-400 uppercase tracking-wider block">Timetable Helper</span>
-                <p className="text-[10px] text-zinc-500 dark:text-zinc-400 mt-1 leading-normal">
-                  💡 Double-click or click-drag to choose exactly which time slot to schedule.
-                </p>
-              </div>
+            <div className="mt-2 pt-3 border-t border-zinc-100 dark:border-zinc-800 space-y-2">
+              <button
+                type="button"
+                disabled
+                className="w-full py-2.5 text-xs font-bold text-zinc-600 dark:text-zinc-300 bg-zinc-100 dark:bg-zinc-800/70 border border-zinc-200 dark:border-zinc-700 cursor-not-allowed opacity-80"
+              >
+                Save as PNG
+              </button>
+              <button
+                type="button"
+                disabled
+                className="w-full py-2.5 text-xs font-bold text-zinc-600 dark:text-zinc-300 bg-zinc-100 dark:bg-zinc-800/70 border border-zinc-200 dark:border-zinc-700 cursor-not-allowed opacity-80"
+              >
+                Save as PDF
+              </button>
             </div>
           </>
         )}

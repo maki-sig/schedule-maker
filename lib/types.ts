@@ -15,6 +15,11 @@ export interface GridConfig {
   intervalMinutes: 30 | 60; // 30 mins or 1 hour
   selectedDays: number[]; // e.g. [1, 2, 3, 4, 5] for Mon-Fri or [0..6] for full week
   isConfigured: boolean;
+  tableWidthPx?: number;
+  tableHeightPx?: number;
+  tableBackgroundColor?: string;
+  tableFontFamily?: 'inter' | 'mono' | 'serif';
+  tableFontSize?: 'xs' | 'sm' | 'base';
 }
 
 export interface ScheduleItem {

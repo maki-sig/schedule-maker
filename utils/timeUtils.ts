@@ -6,6 +6,11 @@ export const DEFAULT_GRID_CONFIG: GridConfig = {
   intervalMinutes: 30,
   selectedDays: [1, 2, 3, 4, 5], // Default Monday to Friday
   isConfigured: false,
+  tableWidthPx: 960,
+  tableHeightPx: 600,
+  tableBackgroundColor: '#ffffff',
+  tableFontFamily: 'inter',
+  tableFontSize: 'sm',
 };
 
 export const CATEGORIES: Record<CategoryId, CategoryOption> = {
